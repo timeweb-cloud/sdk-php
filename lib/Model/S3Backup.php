@@ -478,7 +478,7 @@ class S3Backup implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets status
      *
-     * @param string $status Статус резервной копии: `running` — копия создаётся, `success` — копия создана, `failed` — создать копию не удалось. Восстановить кластер можно только из копии со статусом `success`.
+     * @param string $status Статус резервной копии: `running` — копия создаётся, `success` — копия создана, `failed` — создать копию не удалось.
      *
      * @return self
      */

@@ -457,18 +457,6 @@ class DatabasesApiTest extends TestCase
     }
 
     /**
-     * Test case for restoreDatabaseFromS3Backup
-     *
-     * Восстановление базы данных из S3-бэкапа.
-     *
-     */
-    public function testRestoreDatabaseFromS3Backup()
-    {
-        // TODO: implement
-        $this->markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for updateDatabaseAutoBackupsSettings
      *
      * Изменение настроек автобэкапов базы данных.

@@ -16,7 +16,6 @@ All URIs are relative to https://api.timeweb.cloud, except if the operation defi
 | [**getClusterNodeGroups()**](KubernetesApi.md#getClusterNodeGroups) | **GET** /api/v1/k8s/clusters/{cluster_id}/groups | Получение групп нод кластера |
 | [**getClusterNodes()**](KubernetesApi.md#getClusterNodes) | **GET** /api/v1/k8s/clusters/{cluster_id}/nodes | Получение списка нод |
 | [**getClusterNodesFromGroup()**](KubernetesApi.md#getClusterNodesFromGroup) | **GET** /api/v1/k8s/clusters/{cluster_id}/groups/{group_id}/nodes | Получение списка нод, принадлежащих группе |
-| [**getClusterResources()**](KubernetesApi.md#getClusterResources) | **GET** /api/v1/k8s/clusters/{cluster_id}/resources | Получение ресурсов кластера |
 | [**getClusters()**](KubernetesApi.md#getClusters) | **GET** /api/v1/k8s/clusters | Получение списка кластеров |
 | [**getK8SNetworkDrivers()**](KubernetesApi.md#getK8SNetworkDrivers) | **GET** /api/v1/k8s/network-drivers | Получение списка сетевых драйверов k8s |
 | [**getK8SVersions()**](KubernetesApi.md#getK8SVersions) | **GET** /api/v1/k8s/k8s-versions | Получение списка версий k8s |
@@ -754,66 +753,6 @@ try {
 ### Return type
 
 [**\OpenAPI\Client\Model\NodesResponse**](../Model/NodesResponse.md)
-
-### Authorization
-
-[Bearer](../../README.md#Bearer)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `getClusterResources()`
-
-```php
-getClusterResources($cluster_id): \OpenAPI\Client\Model\ResourcesResponse
-```
-
-Получение ресурсов кластера
-
-Устаревший метод, работает только для старых кластеров. \\  Чтобы получить ресурсы кластера, отправьте GET-запрос в `/api/v1/k8s/clusters/{cluster_id}/resources`.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: Bearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\KubernetesApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$cluster_id = 56; // int | ID кластера
-
-try {
-    $result = $apiInstance->getClusterResources($cluster_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling KubernetesApi->getClusterResources: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **cluster_id** | **int**| ID кластера | |
-
-### Return type
-
-[**\OpenAPI\Client\Model\ResourcesResponse**](../Model/ResourcesResponse.md)
 
 ### Authorization
 

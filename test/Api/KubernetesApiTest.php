@@ -217,18 +217,6 @@ class KubernetesApiTest extends TestCase
     }
 
     /**
-     * Test case for getClusterResources
-     *
-     * Получение ресурсов кластера.
-     *
-     */
-    public function testGetClusterResources()
-    {
-        // TODO: implement
-        $this->markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test case for getClusters
      *
      * Получение списка кластеров.

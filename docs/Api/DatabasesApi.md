@@ -36,7 +36,6 @@ All URIs are relative to https://api.timeweb.cloud, except if the operation defi
 | [**getDatabasesPresets()**](DatabasesApi.md#getDatabasesPresets) | **GET** /api/v2/presets/dbs | Получение списка тарифов для баз данных |
 | [**performDatabaseClusterAction()**](DatabasesApi.md#performDatabaseClusterAction) | **POST** /api/v1/databases/{db_cluster_id}/action | Выполнение действия над кластером базы данных |
 | [**restoreDatabaseFromBackup()**](DatabasesApi.md#restoreDatabaseFromBackup) | **PUT** /api/v1/dbs/{db_id}/backups/{backup_id} | Восстановление базы данных из бэкапа |
-| [**restoreDatabaseFromS3Backup()**](DatabasesApi.md#restoreDatabaseFromS3Backup) | **POST** /api/v2/databases/{db_id}/backups/{backup_id}/restore | Восстановление базы данных из S3-бэкапа |
 | [**updateDatabaseAutoBackupsSettings()**](DatabasesApi.md#updateDatabaseAutoBackupsSettings) | **PATCH** /api/v1/dbs/{db_id}/auto-backups | Изменение настроек автобэкапов базы данных |
 | [**updateDatabaseBackup()**](DatabasesApi.md#updateDatabaseBackup) | **PATCH** /api/v1/dbs/{db_id}/backups/{backup_id} | Изменение комментария к бэкапу базы данных |
 | [**updateDatabaseCluster()**](DatabasesApi.md#updateDatabaseCluster) | **PATCH** /api/v1/databases/{db_cluster_id} | Изменение кластера базы данных |
@@ -302,7 +301,7 @@ createDatabaseS3Backup($db_id, $create_s3_backup): \OpenAPI\Client\Model\CreateD
 
 Создание S3-бэкапа базы данных
 
-Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на `/api/v2/databases/{db_id}/backups`.   Тело запроса необязательно: единственное поле `comment` можно не передавать. Тело ответа будет представлять собой объект JSON с ключом `backup`.   Копия создается асинхронно. Пока она создается, ее статус — `running`, и восстановиться из нее нельзя. Дождитесь статуса `success`, опрашивая `/api/v2/databases/{db_id}/backups/{backup_id}`.
+Метод устарел — используйте [POST /api/v1/dbs/{db_id}/backups](#operation/createDatabaseBackup).  Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на `/api/v2/databases/{db_id}/backups`.   Тело запроса необязательно: единственное поле `comment` можно не передавать. Тело ответа будет представлять собой объект JSON с ключом `backup`.   Копия создается асинхронно. Пока она создается, ее статус — `running`. Дождитесь статуса `success`, опрашивая `/api/v2/databases/{db_id}/backups/{backup_id}`.
 
 ### Example
 
@@ -1982,67 +1981,6 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **db_id** | **int**| ID базы данных | |
 | **backup_id** | **int**| ID резервной копии | |
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[Bearer](../../README.md#Bearer)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `restoreDatabaseFromS3Backup()`
-
-```php
-restoreDatabaseFromS3Backup($db_id, $backup_id)
-```
-
-Восстановление базы данных из S3-бэкапа
-
-Чтобы восстановить кластер базы данных из резервной копии в объектном хранилище, отправьте POST-запрос на `/api/v2/databases/{db_id}/backups/{backup_id}/restore`.   Тела запроса нет, тело ответа пустое. Восстановиться можно только из копии со статусом `success`.   Сразу после запуска кластер переходит в статус `backup_recovery`. Пока восстановление не завершится, создание, изменение и удаление резервных копий, а также повторный запуск восстановления недоступны.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: Bearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\DatabasesApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$db_id = 56; // int | ID базы данных
-$backup_id = 'backup_id_example'; // string | ID резервной копии в формате UUID
-
-try {
-    $apiInstance->restoreDatabaseFromS3Backup($db_id, $backup_id);
-} catch (Exception $e) {
-    echo 'Exception when calling DatabasesApi->restoreDatabaseFromS3Backup: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **db_id** | **int**| ID базы данных | |
-| **backup_id** | **string**| ID резервной копии в формате UUID | |
 
 ### Return type
 

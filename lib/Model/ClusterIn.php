@@ -63,8 +63,6 @@ class ClusterIn implements ModelInterface, ArrayAccess, \JsonSerializable
         'k8s_version' => 'string',
         'availability_zone' => 'string',
         'network_driver' => 'string',
-        'is_ingress' => 'bool',
-        'is_k8s_dashboard' => 'bool',
         'preset_id' => 'int',
         'configuration' => '\OpenAPI\Client\Model\ClusterInConfiguration',
         'master_nodes_count' => 'int',
@@ -89,8 +87,6 @@ class ClusterIn implements ModelInterface, ArrayAccess, \JsonSerializable
         'k8s_version' => null,
         'availability_zone' => null,
         'network_driver' => null,
-        'is_ingress' => null,
-        'is_k8s_dashboard' => null,
         'preset_id' => null,
         'configuration' => null,
         'master_nodes_count' => null,
@@ -113,8 +109,6 @@ class ClusterIn implements ModelInterface, ArrayAccess, \JsonSerializable
 		'k8s_version' => false,
 		'availability_zone' => false,
 		'network_driver' => false,
-		'is_ingress' => false,
-		'is_k8s_dashboard' => false,
 		'preset_id' => false,
 		'configuration' => false,
 		'master_nodes_count' => false,
@@ -217,8 +211,6 @@ class ClusterIn implements ModelInterface, ArrayAccess, \JsonSerializable
         'k8s_version' => 'k8s_version',
         'availability_zone' => 'availability_zone',
         'network_driver' => 'network_driver',
-        'is_ingress' => 'is_ingress',
-        'is_k8s_dashboard' => 'is_k8s_dashboard',
         'preset_id' => 'preset_id',
         'configuration' => 'configuration',
         'master_nodes_count' => 'master_nodes_count',
@@ -241,8 +233,6 @@ class ClusterIn implements ModelInterface, ArrayAccess, \JsonSerializable
         'k8s_version' => 'setK8sVersion',
         'availability_zone' => 'setAvailabilityZone',
         'network_driver' => 'setNetworkDriver',
-        'is_ingress' => 'setIsIngress',
-        'is_k8s_dashboard' => 'setIsK8sDashboard',
         'preset_id' => 'setPresetId',
         'configuration' => 'setConfiguration',
         'master_nodes_count' => 'setMasterNodesCount',
@@ -265,8 +255,6 @@ class ClusterIn implements ModelInterface, ArrayAccess, \JsonSerializable
         'k8s_version' => 'getK8sVersion',
         'availability_zone' => 'getAvailabilityZone',
         'network_driver' => 'getNetworkDriver',
-        'is_ingress' => 'getIsIngress',
-        'is_k8s_dashboard' => 'getIsK8sDashboard',
         'preset_id' => 'getPresetId',
         'configuration' => 'getConfiguration',
         'master_nodes_count' => 'getMasterNodesCount',
@@ -378,8 +366,6 @@ class ClusterIn implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('k8s_version', $data ?? [], null);
         $this->setIfExists('availability_zone', $data ?? [], null);
         $this->setIfExists('network_driver', $data ?? [], null);
-        $this->setIfExists('is_ingress', $data ?? [], null);
-        $this->setIfExists('is_k8s_dashboard', $data ?? [], null);
         $this->setIfExists('preset_id', $data ?? [], null);
         $this->setIfExists('configuration', $data ?? [], null);
         $this->setIfExists('master_nodes_count', $data ?? [], null);
@@ -611,64 +597,6 @@ class ClusterIn implements ModelInterface, ArrayAccess, \JsonSerializable
             );
         }
         $this->container['network_driver'] = $network_driver;
-
-        return $this;
-    }
-
-    /**
-     * Gets is_ingress
-     *
-     * @return bool|null
-     * @deprecated
-     */
-    public function getIsIngress()
-    {
-        return $this->container['is_ingress'];
-    }
-
-    /**
-     * Sets is_ingress
-     *
-     * @param bool|null $is_ingress Логическое значение, которое показывает, использовать ли Ingress в кластере
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setIsIngress($is_ingress)
-    {
-        if (is_null($is_ingress)) {
-            throw new \InvalidArgumentException('non-nullable is_ingress cannot be null');
-        }
-        $this->container['is_ingress'] = $is_ingress;
-
-        return $this;
-    }
-
-    /**
-     * Gets is_k8s_dashboard
-     *
-     * @return bool|null
-     * @deprecated
-     */
-    public function getIsK8sDashboard()
-    {
-        return $this->container['is_k8s_dashboard'];
-    }
-
-    /**
-     * Sets is_k8s_dashboard
-     *
-     * @param bool|null $is_k8s_dashboard Логическое значение, которое показывает, использовать ли Kubernetes Dashboard в кластере
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setIsK8sDashboard($is_k8s_dashboard)
-    {
-        if (is_null($is_k8s_dashboard)) {
-            throw new \InvalidArgumentException('non-nullable is_k8s_dashboard cannot be null');
-        }
-        $this->container['is_k8s_dashboard'] = $is_k8s_dashboard;
 
         return $this;
     }

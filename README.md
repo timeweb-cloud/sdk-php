@@ -449,7 +449,6 @@ Class | Method | HTTP request | Description
 *DatabasesApi* | [**getDatabasesPresets**](docs/Api/DatabasesApi.md#getdatabasespresets) | **GET** /api/v2/presets/dbs | Получение списка тарифов для баз данных
 *DatabasesApi* | [**performDatabaseClusterAction**](docs/Api/DatabasesApi.md#performdatabaseclusteraction) | **POST** /api/v1/databases/{db_cluster_id}/action | Выполнение действия над кластером базы данных
 *DatabasesApi* | [**restoreDatabaseFromBackup**](docs/Api/DatabasesApi.md#restoredatabasefrombackup) | **PUT** /api/v1/dbs/{db_id}/backups/{backup_id} | Восстановление базы данных из бэкапа
-*DatabasesApi* | [**restoreDatabaseFromS3Backup**](docs/Api/DatabasesApi.md#restoredatabasefroms3backup) | **POST** /api/v2/databases/{db_id}/backups/{backup_id}/restore | Восстановление базы данных из S3-бэкапа
 *DatabasesApi* | [**updateDatabaseAutoBackupsSettings**](docs/Api/DatabasesApi.md#updatedatabaseautobackupssettings) | **PATCH** /api/v1/dbs/{db_id}/auto-backups | Изменение настроек автобэкапов базы данных
 *DatabasesApi* | [**updateDatabaseBackup**](docs/Api/DatabasesApi.md#updatedatabasebackup) | **PATCH** /api/v1/dbs/{db_id}/backups/{backup_id} | Изменение комментария к бэкапу базы данных
 *DatabasesApi* | [**updateDatabaseCluster**](docs/Api/DatabasesApi.md#updatedatabasecluster) | **PATCH** /api/v1/databases/{db_cluster_id} | Изменение кластера базы данных
@@ -556,7 +555,6 @@ Class | Method | HTTP request | Description
 *KubernetesApi* | [**getClusterNodeGroups**](docs/Api/KubernetesApi.md#getclusternodegroups) | **GET** /api/v1/k8s/clusters/{cluster_id}/groups | Получение групп нод кластера
 *KubernetesApi* | [**getClusterNodes**](docs/Api/KubernetesApi.md#getclusternodes) | **GET** /api/v1/k8s/clusters/{cluster_id}/nodes | Получение списка нод
 *KubernetesApi* | [**getClusterNodesFromGroup**](docs/Api/KubernetesApi.md#getclusternodesfromgroup) | **GET** /api/v1/k8s/clusters/{cluster_id}/groups/{group_id}/nodes | Получение списка нод, принадлежащих группе
-*KubernetesApi* | [**getClusterResources**](docs/Api/KubernetesApi.md#getclusterresources) | **GET** /api/v1/k8s/clusters/{cluster_id}/resources | Получение ресурсов кластера
 *KubernetesApi* | [**getClusters**](docs/Api/KubernetesApi.md#getclusters) | **GET** /api/v1/k8s/clusters | Получение списка кластеров
 *KubernetesApi* | [**getK8SNetworkDrivers**](docs/Api/KubernetesApi.md#getk8snetworkdrivers) | **GET** /api/v1/k8s/network-drivers | Получение списка сетевых драйверов k8s
 *KubernetesApi* | [**getK8SVersions**](docs/Api/KubernetesApi.md#getk8sversions) | **GET** /api/v1/k8s/k8s-versions | Получение списка версий k8s
@@ -1452,12 +1450,10 @@ Class | Method | HTTP request | Description
 - [Resource](docs/Model/Resource.md)
 - [ResourceTransfer](docs/Model/ResourceTransfer.md)
 - [ResourceType](docs/Model/ResourceType.md)
-- [Resources](docs/Model/Resources.md)
 - [ResourcesListResult](docs/Model/ResourcesListResult.md)
 - [ResourcesReadParams](docs/Model/ResourcesReadParams.md)
 - [ResourcesReadResult](docs/Model/ResourcesReadResult.md)
 - [ResourcesReadResultContentsInner](docs/Model/ResourcesReadResultContentsInner.md)
-- [ResourcesResponse](docs/Model/ResourcesResponse.md)
 - [RestorePoint](docs/Model/RestorePoint.md)
 - [RetrievalMode](docs/Model/RetrievalMode.md)
 - [RetrievalModeRef](docs/Model/RetrievalModeRef.md)

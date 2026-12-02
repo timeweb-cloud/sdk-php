@@ -747,12 +747,10 @@ docs/Model/ResetAiSolutionChat200Response.md
 docs/Model/Resource.md
 docs/Model/ResourceTransfer.md
 docs/Model/ResourceType.md
-docs/Model/Resources.md
 docs/Model/ResourcesListResult.md
 docs/Model/ResourcesReadParams.md
 docs/Model/ResourcesReadResult.md
 docs/Model/ResourcesReadResultContentsInner.md
-docs/Model/ResourcesResponse.md
 docs/Model/RestorePoint.md
 docs/Model/RetrievalMode.md
 docs/Model/RetrievalModeRef.md
@@ -1692,12 +1690,10 @@ lib/Model/ResetAiSolutionChat200Response.php
 lib/Model/Resource.php
 lib/Model/ResourceTransfer.php
 lib/Model/ResourceType.php
-lib/Model/Resources.php
 lib/Model/ResourcesListResult.php
 lib/Model/ResourcesReadParams.php
 lib/Model/ResourcesReadResult.php
 lib/Model/ResourcesReadResultContentsInner.php
-lib/Model/ResourcesResponse.php
 lib/Model/RestorePoint.php
 lib/Model/RetrievalMode.php
 lib/Model/RetrievalModeRef.php
@@ -2638,8 +2634,6 @@ test/Model/ResourcesListResultTest.php
 test/Model/ResourcesReadParamsTest.php
 test/Model/ResourcesReadResultContentsInnerTest.php
 test/Model/ResourcesReadResultTest.php
-test/Model/ResourcesResponseTest.php
-test/Model/ResourcesTest.php
 test/Model/RestorePointTest.php
 test/Model/RetrievalModeRefTest.php
 test/Model/RetrievalModeTest.php

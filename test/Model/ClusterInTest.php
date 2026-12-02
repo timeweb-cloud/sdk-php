@@ -126,24 +126,6 @@ class ClusterInTest extends TestCase
     }
 
     /**
-     * Test attribute "is_ingress"
-     */
-    public function testPropertyIsIngress()
-    {
-        // TODO: implement
-        $this->markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "is_k8s_dashboard"
-     */
-    public function testPropertyIsK8sDashboard()
-    {
-        // TODO: implement
-        $this->markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "preset_id"
      */
     public function testPropertyPresetId()

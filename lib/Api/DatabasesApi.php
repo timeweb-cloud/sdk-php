@@ -168,9 +168,6 @@ class DatabasesApi
         'restoreDatabaseFromBackup' => [
             'application/json',
         ],
-        'restoreDatabaseFromS3Backup' => [
-            'application/json',
-        ],
         'updateDatabaseAutoBackupsSettings' => [
             'application/json',
         ],
@@ -2068,6 +2065,7 @@ class DatabasesApi
      * @throws \OpenAPI\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\CreateDatabaseS3Backup201Response|\OpenAPI\Client\Model\GetFinances400Response|\OpenAPI\Client\Model\GetFinances401Response|\OpenAPI\Client\Model\GetAccountStatus403Response|\OpenAPI\Client\Model\GetImage404Response|\OpenAPI\Client\Model\UpdateDatabaseInstance409Response|\OpenAPI\Client\Model\GetFinances429Response|\OpenAPI\Client\Model\GetFinances500Response
+     * @deprecated
      */
     public function createDatabaseS3Backup($db_id, $create_s3_backup = null, string $contentType = self::contentTypes['createDatabaseS3Backup'][0])
     {
@@ -2087,6 +2085,7 @@ class DatabasesApi
      * @throws \OpenAPI\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\CreateDatabaseS3Backup201Response|\OpenAPI\Client\Model\GetFinances400Response|\OpenAPI\Client\Model\GetFinances401Response|\OpenAPI\Client\Model\GetAccountStatus403Response|\OpenAPI\Client\Model\GetImage404Response|\OpenAPI\Client\Model\UpdateDatabaseInstance409Response|\OpenAPI\Client\Model\GetFinances429Response|\OpenAPI\Client\Model\GetFinances500Response, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function createDatabaseS3BackupWithHttpInfo($db_id, $create_s3_backup = null, string $contentType = self::contentTypes['createDatabaseS3Backup'][0])
     {
@@ -2348,6 +2347,7 @@ class DatabasesApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function createDatabaseS3BackupAsync($db_id, $create_s3_backup = null, string $contentType = self::contentTypes['createDatabaseS3Backup'][0])
     {
@@ -2370,6 +2370,7 @@ class DatabasesApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function createDatabaseS3BackupAsyncWithHttpInfo($db_id, $create_s3_backup = null, string $contentType = self::contentTypes['createDatabaseS3Backup'][0])
     {
@@ -2421,6 +2422,7 @@ class DatabasesApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function createDatabaseS3BackupRequest($db_id, $create_s3_backup = null, string $contentType = self::contentTypes['createDatabaseS3Backup'][0])
     {
@@ -13473,315 +13475,6 @@ class DatabasesApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'PUT',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation restoreDatabaseFromS3Backup
-     *
-     * Восстановление базы данных из S3-бэкапа
-     *
-     * @param  int $db_id ID базы данных (required)
-     * @param  string $backup_id ID резервной копии в формате UUID (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreDatabaseFromS3Backup'] to see the possible values for this operation
-     *
-     * @throws \OpenAPI\Client\ApiException on non-2xx response
-     * @throws \InvalidArgumentException
-     * @return void
-     */
-    public function restoreDatabaseFromS3Backup($db_id, $backup_id, string $contentType = self::contentTypes['restoreDatabaseFromS3Backup'][0])
-    {
-        $this->restoreDatabaseFromS3BackupWithHttpInfo($db_id, $backup_id, $contentType);
-    }
-
-    /**
-     * Operation restoreDatabaseFromS3BackupWithHttpInfo
-     *
-     * Восстановление базы данных из S3-бэкапа
-     *
-     * @param  int $db_id ID базы данных (required)
-     * @param  string $backup_id ID резервной копии в формате UUID (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreDatabaseFromS3Backup'] to see the possible values for this operation
-     *
-     * @throws \OpenAPI\Client\ApiException on non-2xx response
-     * @throws \InvalidArgumentException
-     * @return array of null, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function restoreDatabaseFromS3BackupWithHttpInfo($db_id, $backup_id, string $contentType = self::contentTypes['restoreDatabaseFromS3Backup'][0])
-    {
-        $request = $this->restoreDatabaseFromS3BackupRequest($db_id, $backup_id, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return [null, $statusCode, $response->getHeaders()];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\GetFinances400Response',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\GetFinances401Response',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\GetAccountStatus403Response',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\GetImage404Response',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\UpdateDatabaseInstance409Response',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 429:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\GetFinances429Response',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 500:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\GetFinances500Response',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation restoreDatabaseFromS3BackupAsync
-     *
-     * Восстановление базы данных из S3-бэкапа
-     *
-     * @param  int $db_id ID базы данных (required)
-     * @param  string $backup_id ID резервной копии в формате UUID (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreDatabaseFromS3Backup'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function restoreDatabaseFromS3BackupAsync($db_id, $backup_id, string $contentType = self::contentTypes['restoreDatabaseFromS3Backup'][0])
-    {
-        return $this->restoreDatabaseFromS3BackupAsyncWithHttpInfo($db_id, $backup_id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation restoreDatabaseFromS3BackupAsyncWithHttpInfo
-     *
-     * Восстановление базы данных из S3-бэкапа
-     *
-     * @param  int $db_id ID базы данных (required)
-     * @param  string $backup_id ID резервной копии в формате UUID (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreDatabaseFromS3Backup'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function restoreDatabaseFromS3BackupAsyncWithHttpInfo($db_id, $backup_id, string $contentType = self::contentTypes['restoreDatabaseFromS3Backup'][0])
-    {
-        $returnType = '';
-        $request = $this->restoreDatabaseFromS3BackupRequest($db_id, $backup_id, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    return [null, $response->getStatusCode(), $response->getHeaders()];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'restoreDatabaseFromS3Backup'
-     *
-     * @param  int $db_id ID базы данных (required)
-     * @param  string $backup_id ID резервной копии в формате UUID (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restoreDatabaseFromS3Backup'] to see the possible values for this operation
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function restoreDatabaseFromS3BackupRequest($db_id, $backup_id, string $contentType = self::contentTypes['restoreDatabaseFromS3Backup'][0])
-    {
-
-        // verify the required parameter 'db_id' is set
-        if ($db_id === null || (is_array($db_id) && count($db_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $db_id when calling restoreDatabaseFromS3Backup'
-            );
-        }
-
-        // verify the required parameter 'backup_id' is set
-        if ($backup_id === null || (is_array($backup_id) && count($backup_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $backup_id when calling restoreDatabaseFromS3Backup'
-            );
-        }
-
-
-        $resourcePath = '/api/v2/databases/{db_id}/backups/{backup_id}/restore';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($db_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'db_id' . '}',
-                ObjectSerializer::toPathValue($db_id),
-                $resourcePath
-            );
-        }
-        // path params
-        if ($backup_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'backup_id' . '}',
-                ObjectSerializer::toPathValue($backup_id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires Bearer (JWT) authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
