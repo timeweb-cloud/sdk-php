@@ -234,6 +234,7 @@ docs/Model/ConnectSkills.md
 docs/Model/ConnectTelegram.md
 docs/Model/ContainerRegistryPresetsInner.md
 docs/Model/ContainerRegistryRepositoriesInner.md
+docs/Model/ContainerRegistryRepositoriesTagsInner.md
 docs/Model/CreateAdmin.md
 docs/Model/CreateAgent.md
 docs/Model/CreateAgent201Response.md
@@ -741,6 +742,7 @@ docs/Model/RemoveIps.md
 docs/Model/Replica.md
 docs/Model/ReplicaDisk.md
 docs/Model/RepositoriesResponse.md
+docs/Model/RepositoriesTagsResponse.md
 docs/Model/Repository.md
 docs/Model/ResetAiSolutionChat.md
 docs/Model/ResetAiSolutionChat200Response.md
@@ -752,6 +754,11 @@ docs/Model/ResourcesReadParams.md
 docs/Model/ResourcesReadResult.md
 docs/Model/ResourcesReadResultContentsInner.md
 docs/Model/RestorePoint.md
+docs/Model/RetentionRuleIn.md
+docs/Model/RetentionRuleOut.md
+docs/Model/RetentionRulePeriod.md
+docs/Model/RetentionRulesListResponse.md
+docs/Model/RetentionRulesResponse.md
 docs/Model/RetrievalMode.md
 docs/Model/RetrievalModeRef.md
 docs/Model/RouterEdit.md
@@ -907,6 +914,7 @@ docs/Model/UpdateNotificationSettingsRequestSettingsInner.md
 docs/Model/UpdateNotificationSettingsRequestSettingsInnerChannels.md
 docs/Model/UpdatePerson.md
 docs/Model/UpdateProject.md
+docs/Model/UpdateRetentionRulesIn.md
 docs/Model/UpdateRule.md
 docs/Model/UpdateS3Backup.md
 docs/Model/UpdateServer.md
@@ -1176,6 +1184,7 @@ lib/Model/ConnectSkills.php
 lib/Model/ConnectTelegram.php
 lib/Model/ContainerRegistryPresetsInner.php
 lib/Model/ContainerRegistryRepositoriesInner.php
+lib/Model/ContainerRegistryRepositoriesTagsInner.php
 lib/Model/CreateAdmin.php
 lib/Model/CreateAgent.php
 lib/Model/CreateAgent201Response.php
@@ -1684,6 +1693,7 @@ lib/Model/RemoveIps.php
 lib/Model/Replica.php
 lib/Model/ReplicaDisk.php
 lib/Model/RepositoriesResponse.php
+lib/Model/RepositoriesTagsResponse.php
 lib/Model/Repository.php
 lib/Model/ResetAiSolutionChat.php
 lib/Model/ResetAiSolutionChat200Response.php
@@ -1695,6 +1705,11 @@ lib/Model/ResourcesReadParams.php
 lib/Model/ResourcesReadResult.php
 lib/Model/ResourcesReadResultContentsInner.php
 lib/Model/RestorePoint.php
+lib/Model/RetentionRuleIn.php
+lib/Model/RetentionRuleOut.php
+lib/Model/RetentionRulePeriod.php
+lib/Model/RetentionRulesListResponse.php
+lib/Model/RetentionRulesResponse.php
 lib/Model/RetrievalMode.php
 lib/Model/RetrievalModeRef.php
 lib/Model/RouterEdit.php
@@ -1850,6 +1865,7 @@ lib/Model/UpdateNotificationSettingsRequestSettingsInner.php
 lib/Model/UpdateNotificationSettingsRequestSettingsInnerChannels.php
 lib/Model/UpdatePerson.php
 lib/Model/UpdateProject.php
+lib/Model/UpdateRetentionRulesIn.php
 lib/Model/UpdateRule.php
 lib/Model/UpdateS3Backup.php
 lib/Model/UpdateServer.php
@@ -2117,6 +2133,7 @@ test/Model/ConnectSkillsTest.php
 test/Model/ConnectTelegramTest.php
 test/Model/ContainerRegistryPresetsInnerTest.php
 test/Model/ContainerRegistryRepositoriesInnerTest.php
+test/Model/ContainerRegistryRepositoriesTagsInnerTest.php
 test/Model/CreateAdminTest.php
 test/Model/CreateAgent201ResponseTest.php
 test/Model/CreateAgentBotTelegramBot201ResponseTest.php
@@ -2624,6 +2641,7 @@ test/Model/RemoveIpsTest.php
 test/Model/ReplicaDiskTest.php
 test/Model/ReplicaTest.php
 test/Model/RepositoriesResponseTest.php
+test/Model/RepositoriesTagsResponseTest.php
 test/Model/RepositoryTest.php
 test/Model/ResetAiSolutionChat200ResponseTest.php
 test/Model/ResetAiSolutionChatTest.php
@@ -2635,6 +2653,11 @@ test/Model/ResourcesReadParamsTest.php
 test/Model/ResourcesReadResultContentsInnerTest.php
 test/Model/ResourcesReadResultTest.php
 test/Model/RestorePointTest.php
+test/Model/RetentionRuleInTest.php
+test/Model/RetentionRuleOutTest.php
+test/Model/RetentionRulePeriodTest.php
+test/Model/RetentionRulesListResponseTest.php
+test/Model/RetentionRulesResponseTest.php
 test/Model/RetrievalModeRefTest.php
 test/Model/RetrievalModeTest.php
 test/Model/RouterEditTest.php
@@ -2790,6 +2813,7 @@ test/Model/UpdateNotificationSettingsRequestSettingsInnerTest.php
 test/Model/UpdateNotificationSettingsRequestTest.php
 test/Model/UpdatePersonTest.php
 test/Model/UpdateProjectTest.php
+test/Model/UpdateRetentionRulesInTest.php
 test/Model/UpdateRuleTest.php
 test/Model/UpdateS3BackupTest.php
 test/Model/UpdateServerConfiguratorTest.php

@@ -145,12 +145,48 @@ class ContainerRegistryApiTest extends TestCase
     }
 
     /**
+     * Test case for getRegistryRepositoriesTags
+     *
+     * Получение списка репозиториев и их тегов.
+     *
+     */
+    public function testGetRegistryRepositoriesTags()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getRegistryRetentionRules
+     *
+     * Получение правил политики удаления образов.
+     *
+     */
+    public function testGetRegistryRetentionRules()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for updateRegistry
      *
      * Обновление информации о реестре.
      *
      */
     public function testUpdateRegistry()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for updateRegistryRetentionRules
+     *
+     * Сохранение правил политики удаления образов.
+     *
+     */
+    public function testUpdateRegistryRetentionRules()
     {
         // TODO: implement
         $this->markTestIncomplete('Not implemented');

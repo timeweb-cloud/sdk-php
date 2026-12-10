@@ -416,7 +416,10 @@ Class | Method | HTTP request | Description
 *ContainerRegistryApi* | [**getRegistry**](docs/Api/ContainerRegistryApi.md#getregistry) | **GET** /api/v1/container-registry/{registry_id} | Получение информации о реестре
 *ContainerRegistryApi* | [**getRegistryPresets**](docs/Api/ContainerRegistryApi.md#getregistrypresets) | **GET** /api/v1/container-registry/presets | Получение списка тарифов
 *ContainerRegistryApi* | [**getRegistryRepositories**](docs/Api/ContainerRegistryApi.md#getregistryrepositories) | **GET** /api/v1/container-registry/{registry_id}/repositories | Получение списка репозиториев
+*ContainerRegistryApi* | [**getRegistryRepositoriesTags**](docs/Api/ContainerRegistryApi.md#getregistryrepositoriestags) | **GET** /api/v1/container-registry/{registry_id}/repositories/tags | Получение списка репозиториев и их тегов
+*ContainerRegistryApi* | [**getRegistryRetentionRules**](docs/Api/ContainerRegistryApi.md#getregistryretentionrules) | **GET** /api/v1/container-registry/{registry_id}/retention-rules | Получение правил политики удаления образов
 *ContainerRegistryApi* | [**updateRegistry**](docs/Api/ContainerRegistryApi.md#updateregistry) | **PATCH** /api/v1/container-registry/{registry_id} | Обновление информации о реестре
+*ContainerRegistryApi* | [**updateRegistryRetentionRules**](docs/Api/ContainerRegistryApi.md#updateregistryretentionrules) | **PUT** /api/v1/container-registry/{registry_id}/retention-rules | Сохранение правил политики удаления образов
 *DatabasesApi* | [**createDatabaseBackup**](docs/Api/DatabasesApi.md#createdatabasebackup) | **POST** /api/v1/dbs/{db_id}/backups | Создание бэкапа базы данных
 *DatabasesApi* | [**createDatabaseBackupDownloadUrl**](docs/Api/DatabasesApi.md#createdatabasebackupdownloadurl) | **POST** /api/v1/dbs/{db_id}/backups/{backup_id}/download-url | Получение ссылки для скачивания бэкапа базы данных
 *DatabasesApi* | [**createDatabaseCluster**](docs/Api/DatabasesApi.md#createdatabasecluster) | **POST** /api/v1/databases | Создание кластера базы данных
@@ -937,6 +940,7 @@ Class | Method | HTTP request | Description
 - [ConnectTelegram](docs/Model/ConnectTelegram.md)
 - [ContainerRegistryPresetsInner](docs/Model/ContainerRegistryPresetsInner.md)
 - [ContainerRegistryRepositoriesInner](docs/Model/ContainerRegistryRepositoriesInner.md)
+- [ContainerRegistryRepositoriesTagsInner](docs/Model/ContainerRegistryRepositoriesTagsInner.md)
 - [CreateAdmin](docs/Model/CreateAdmin.md)
 - [CreateAgent](docs/Model/CreateAgent.md)
 - [CreateAgent201Response](docs/Model/CreateAgent201Response.md)
@@ -1444,6 +1448,7 @@ Class | Method | HTTP request | Description
 - [Replica](docs/Model/Replica.md)
 - [ReplicaDisk](docs/Model/ReplicaDisk.md)
 - [RepositoriesResponse](docs/Model/RepositoriesResponse.md)
+- [RepositoriesTagsResponse](docs/Model/RepositoriesTagsResponse.md)
 - [Repository](docs/Model/Repository.md)
 - [ResetAiSolutionChat](docs/Model/ResetAiSolutionChat.md)
 - [ResetAiSolutionChat200Response](docs/Model/ResetAiSolutionChat200Response.md)
@@ -1455,6 +1460,11 @@ Class | Method | HTTP request | Description
 - [ResourcesReadResult](docs/Model/ResourcesReadResult.md)
 - [ResourcesReadResultContentsInner](docs/Model/ResourcesReadResultContentsInner.md)
 - [RestorePoint](docs/Model/RestorePoint.md)
+- [RetentionRuleIn](docs/Model/RetentionRuleIn.md)
+- [RetentionRuleOut](docs/Model/RetentionRuleOut.md)
+- [RetentionRulePeriod](docs/Model/RetentionRulePeriod.md)
+- [RetentionRulesListResponse](docs/Model/RetentionRulesListResponse.md)
+- [RetentionRulesResponse](docs/Model/RetentionRulesResponse.md)
 - [RetrievalMode](docs/Model/RetrievalMode.md)
 - [RetrievalModeRef](docs/Model/RetrievalModeRef.md)
 - [RouterEdit](docs/Model/RouterEdit.md)
@@ -1610,6 +1620,7 @@ Class | Method | HTTP request | Description
 - [UpdateNotificationSettingsRequestSettingsInnerChannels](docs/Model/UpdateNotificationSettingsRequestSettingsInnerChannels.md)
 - [UpdatePerson](docs/Model/UpdatePerson.md)
 - [UpdateProject](docs/Model/UpdateProject.md)
+- [UpdateRetentionRulesIn](docs/Model/UpdateRetentionRulesIn.md)
 - [UpdateRule](docs/Model/UpdateRule.md)
 - [UpdateS3Backup](docs/Model/UpdateS3Backup.md)
 - [UpdateServer](docs/Model/UpdateServer.md)
