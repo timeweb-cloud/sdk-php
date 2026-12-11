@@ -8,10 +8,13 @@ All URIs are relative to https://api.timeweb.cloud, except if the operation defi
 | [**deleteRegistry()**](ContainerRegistryApi.md#deleteRegistry) | **DELETE** /api/v1/container-registry/{registry_id} | Удаление реестра |
 | [**getRegistries()**](ContainerRegistryApi.md#getRegistries) | **GET** /api/v1/container-registry | Получение списка реестров контейнеров |
 | [**getRegistry()**](ContainerRegistryApi.md#getRegistry) | **GET** /api/v1/container-registry/{registry_id} | Получение информации о реестре |
+| [**getRegistryGcScanReport()**](ContainerRegistryApi.md#getRegistryGcScanReport) | **GET** /api/v1/container-registry/{registry_id}/gc-scans/{scan_id}/report | Скачивание текстового отчёта сканирования реестра |
+| [**getRegistryGcScans()**](ContainerRegistryApi.md#getRegistryGcScans) | **GET** /api/v1/container-registry/{registry_id}/gc-scans | Получение истории сканирований реестра |
 | [**getRegistryPresets()**](ContainerRegistryApi.md#getRegistryPresets) | **GET** /api/v1/container-registry/presets | Получение списка тарифов |
 | [**getRegistryRepositories()**](ContainerRegistryApi.md#getRegistryRepositories) | **GET** /api/v1/container-registry/{registry_id}/repositories | Получение списка репозиториев |
 | [**getRegistryRepositoriesTags()**](ContainerRegistryApi.md#getRegistryRepositoriesTags) | **GET** /api/v1/container-registry/{registry_id}/repositories/tags | Получение списка репозиториев и их тегов |
 | [**getRegistryRetentionRules()**](ContainerRegistryApi.md#getRegistryRetentionRules) | **GET** /api/v1/container-registry/{registry_id}/retention-rules | Получение правил политики удаления образов |
+| [**startRegistryGcScan()**](ContainerRegistryApi.md#startRegistryGcScan) | **POST** /api/v1/container-registry/{registry_id}/gc-scans | Запуск ручного сканирования реестра |
 | [**updateRegistry()**](ContainerRegistryApi.md#updateRegistry) | **PATCH** /api/v1/container-registry/{registry_id} | Обновление информации о реестре |
 | [**updateRegistryRetentionRules()**](ContainerRegistryApi.md#updateRegistryRetentionRules) | **PUT** /api/v1/container-registry/{registry_id}/retention-rules | Сохранение правил политики удаления образов |
 
@@ -252,6 +255,136 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `getRegistryGcScanReport()`
+
+```php
+getRegistryGcScanReport($registry_id, $scan_id, $lang, $tz): \SplFileObject
+```
+
+Скачивание текстового отчёта сканирования реестра
+
+Чтобы скачать `.txt`-отчёт по выбранному сканированию с перечнем тегов к удалению, отправьте GET-запрос на `/api/v1/container-registry/{registry_id}/gc-scans/{scan_id}/report`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: Bearer
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new OpenAPI\Client\Api\ContainerRegistryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$registry_id = 1; // int | ID реестра контейнеров
+$scan_id = 1; // int | ID сканирования
+$lang = RU; // string | Язык отчёта
+$tz = Europe/Moscow; // string | IANA-таймзона для форматирования даты в отчёте
+
+try {
+    $result = $apiInstance->getRegistryGcScanReport($registry_id, $scan_id, $lang, $tz);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ContainerRegistryApi->getRegistryGcScanReport: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **registry_id** | **int**| ID реестра контейнеров | |
+| **scan_id** | **int**| ID сканирования | |
+| **lang** | **string**| Язык отчёта | [optional] [default to &#39;RU&#39;] |
+| **tz** | **string**| IANA-таймзона для форматирования даты в отчёте | [optional] [default to &#39;Europe/Moscow&#39;] |
+
+### Return type
+
+**\SplFileObject**
+
+### Authorization
+
+[Bearer](../../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `text/plain`, `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getRegistryGcScans()`
+
+```php
+getRegistryGcScans($registry_id, $limit, $offset): \OpenAPI\Client\Model\GcScansListResponse
+```
+
+Получение истории сканирований реестра
+
+Чтобы получить пагинированный список завершённых ручных сканирований реестра контейнеров и флаг текущего выполнения `is_running`, отправьте GET-запрос на `/api/v1/container-registry/{registry_id}/gc-scans`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: Bearer
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new OpenAPI\Client\Api\ContainerRegistryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$registry_id = 1; // int | ID реестра контейнеров
+$limit = 10; // int | Размер страницы
+$offset = 0; // int | Смещение страницы
+
+try {
+    $result = $apiInstance->getRegistryGcScans($registry_id, $limit, $offset);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ContainerRegistryApi->getRegistryGcScans: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **registry_id** | **int**| ID реестра контейнеров | |
+| **limit** | **int**| Размер страницы | [optional] [default to 10] |
+| **offset** | **int**| Смещение страницы | [optional] [default to 0] |
+
+### Return type
+
+[**\OpenAPI\Client\Model\GcScansListResponse**](../Model/GcScansListResponse.md)
+
+### Authorization
+
+[Bearer](../../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `getRegistryPresets()`
 
 ```php
@@ -475,6 +608,66 @@ try {
 ### Return type
 
 [**\OpenAPI\Client\Model\RetentionRulesListResponse**](../Model/RetentionRulesListResponse.md)
+
+### Authorization
+
+[Bearer](../../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `startRegistryGcScan()`
+
+```php
+startRegistryGcScan($registry_id): \OpenAPI\Client\Model\StartGcScanResponse
+```
+
+Запуск ручного сканирования реестра
+
+Чтобы асинхронно запустить пробное (`dry-run`) сканирование реестра без удаления образов, отправьте POST-запрос на `/api/v1/container-registry/{registry_id}/gc-scans`. Статус завершения можно отслеживать через GET-запрос на `/api/v1/container-registry/{registry_id}/gc-scans` по полю `is_running`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: Bearer
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new OpenAPI\Client\Api\ContainerRegistryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$registry_id = 1; // int | ID реестра контейнеров
+
+try {
+    $result = $apiInstance->startRegistryGcScan($registry_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ContainerRegistryApi->startRegistryGcScan: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **registry_id** | **int**| ID реестра контейнеров | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\StartGcScanResponse**](../Model/StartGcScanResponse.md)
 
 ### Authorization
 

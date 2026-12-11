@@ -431,6 +431,8 @@ docs/Model/ForwardingOutgoingIsDisabled.md
 docs/Model/ForwardingOutgoingIsEnabled.md
 docs/Model/Frameworks.md
 docs/Model/Free.md
+docs/Model/GcScanOut.md
+docs/Model/GcScansListResponse.md
 docs/Model/GetAccountStatus200Response.md
 docs/Model/GetAccountStatus403Response.md
 docs/Model/GetAgentBotMaxBots200Response.md
@@ -666,6 +668,7 @@ docs/Model/MailboxesBatchV2.md
 docs/Model/MasterPresetOutApi.md
 docs/Model/Meta.md
 docs/Model/Meta1.md
+docs/Model/Meta2.md
 docs/Model/Model.md
 docs/Model/ModelBatch.md
 docs/Model/ModelParamInfo.md
@@ -829,6 +832,7 @@ docs/Model/SpamProtectionIsDisabled.md
 docs/Model/SpamProtectionIsEnabled.md
 docs/Model/SshKey.md
 docs/Model/SshKeyUsedByInner.md
+docs/Model/StartGcScanResponse.md
 docs/Model/StaticRouteIn.md
 docs/Model/StaticRouteOut.md
 docs/Model/StaticRouteResponse.md
@@ -1381,6 +1385,8 @@ lib/Model/ForwardingOutgoingIsDisabled.php
 lib/Model/ForwardingOutgoingIsEnabled.php
 lib/Model/Frameworks.php
 lib/Model/Free.php
+lib/Model/GcScanOut.php
+lib/Model/GcScansListResponse.php
 lib/Model/GetAccountStatus200Response.php
 lib/Model/GetAccountStatus403Response.php
 lib/Model/GetAgentBotMaxBots200Response.php
@@ -1616,6 +1622,7 @@ lib/Model/MailboxesBatchV2.php
 lib/Model/MasterPresetOutApi.php
 lib/Model/Meta.php
 lib/Model/Meta1.php
+lib/Model/Meta2.php
 lib/Model/Model.php
 lib/Model/ModelBatch.php
 lib/Model/ModelInterface.php
@@ -1780,6 +1787,7 @@ lib/Model/SpamProtectionIsDisabled.php
 lib/Model/SpamProtectionIsEnabled.php
 lib/Model/SshKey.php
 lib/Model/SshKeyUsedByInner.php
+lib/Model/StartGcScanResponse.php
 lib/Model/StaticRouteIn.php
 lib/Model/StaticRouteOut.php
 lib/Model/StaticRouteResponse.php
@@ -2330,6 +2338,8 @@ test/Model/ForwardingOutgoingIsDisabledTest.php
 test/Model/ForwardingOutgoingIsEnabledTest.php
 test/Model/FrameworksTest.php
 test/Model/FreeTest.php
+test/Model/GcScanOutTest.php
+test/Model/GcScansListResponseTest.php
 test/Model/GetAccountStatus200ResponseTest.php
 test/Model/GetAccountStatus403ResponseTest.php
 test/Model/GetAgentBotMaxBots200ResponseMetaTest.php
@@ -2564,6 +2574,7 @@ test/Model/MailboxV2Test.php
 test/Model/MailboxesBatchV2Test.php
 test/Model/MasterPresetOutApiTest.php
 test/Model/Meta1Test.php
+test/Model/Meta2Test.php
 test/Model/MetaTest.php
 test/Model/ModelBatchTest.php
 test/Model/ModelParamInfoTest.php
@@ -2728,6 +2739,7 @@ test/Model/SpamProtectionIsDisabledTest.php
 test/Model/SpamProtectionIsEnabledTest.php
 test/Model/SshKeyTest.php
 test/Model/SshKeyUsedByInnerTest.php
+test/Model/StartGcScanResponseTest.php
 test/Model/StaticRouteInTest.php
 test/Model/StaticRouteOutTest.php
 test/Model/StaticRouteResponseTest.php

@@ -121,6 +121,30 @@ class ContainerRegistryApiTest extends TestCase
     }
 
     /**
+     * Test case for getRegistryGcScanReport
+     *
+     * Скачивание текстового отчёта сканирования реестра.
+     *
+     */
+    public function testGetRegistryGcScanReport()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getRegistryGcScans
+     *
+     * Получение истории сканирований реестра.
+     *
+     */
+    public function testGetRegistryGcScans()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for getRegistryPresets
      *
      * Получение списка тарифов.
@@ -163,6 +187,18 @@ class ContainerRegistryApiTest extends TestCase
      *
      */
     public function testGetRegistryRetentionRules()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for startRegistryGcScan
+     *
+     * Запуск ручного сканирования реестра.
+     *
+     */
+    public function testStartRegistryGcScan()
     {
         // TODO: implement
         $this->markTestIncomplete('Not implemented');
