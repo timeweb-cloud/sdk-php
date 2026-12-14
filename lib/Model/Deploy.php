@@ -357,6 +357,7 @@ class Deploy implements ModelInterface, ArrayAccess, \JsonSerializable
      * Gets app_id
      *
      * @return string
+     * @deprecated
      */
     public function getAppId()
     {
@@ -369,6 +370,7 @@ class Deploy implements ModelInterface, ArrayAccess, \JsonSerializable
      * @param string $app_id ID приложения.
      *
      * @return self
+     * @deprecated
      */
     public function setAppId($app_id)
     {
