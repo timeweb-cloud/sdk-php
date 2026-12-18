@@ -73,6 +73,18 @@ class PaymentsApiTest extends TestCase
     }
 
     /**
+     * Test case for getAccountDeductions
+     *
+     * Получение истории списаний.
+     *
+     */
+    public function testGetAccountDeductions()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for getFinances
      *
      * Получение платежной информации.

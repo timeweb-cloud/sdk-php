@@ -617,6 +617,7 @@ Class | Method | HTTP request | Description
 *NetworkDrivesApi* | [**mountNetworkDrive**](docs/Api/NetworkDrivesApi.md#mountnetworkdrive) | **POST** /api/v1/network-drives/{network_drive_id}/mount | Подключить сетевой диск к сервису
 *NetworkDrivesApi* | [**unmountNetworkDrive**](docs/Api/NetworkDrivesApi.md#unmountnetworkdrive) | **POST** /api/v1/network-drives/{network_drive_id}/unmount | Отключить сетевой диск от сервиса
 *NetworkDrivesApi* | [**updateNetworkDrive**](docs/Api/NetworkDrivesApi.md#updatenetworkdrive) | **PATCH** /api/v1/network-drives/{network_drive_id} | Изменение сетевого диска по ID
+*PaymentsApi* | [**getAccountDeductions**](docs/Api/PaymentsApi.md#getaccountdeductions) | **GET** /api/v1/account/charges | Получение истории списаний
 *PaymentsApi* | [**getFinances**](docs/Api/PaymentsApi.md#getfinances) | **GET** /api/v1/account/finances | Получение платежной информации
 *PaymentsApi* | [**getServicePrices**](docs/Api/PaymentsApi.md#getserviceprices) | **GET** /api/v1/account/services/cost | Получение стоимости сервисов
 *ProjectsApi* | [**addBalancerToProject**](docs/Api/ProjectsApi.md#addbalancertoproject) | **POST** /api/v1/projects/{project_id}/resources/balancers | Добавление балансировщика в проект
@@ -1040,6 +1041,7 @@ Class | Method | HTTP request | Description
 - [CreateVPC201Response](docs/Model/CreateVPC201Response.md)
 - [CreateVpc](docs/Model/CreateVpc.md)
 - [CrispIntegration](docs/Model/CrispIntegration.md)
+- [DailyDeduction](docs/Model/DailyDeduction.md)
 - [DatabaseAdmin](docs/Model/DatabaseAdmin.md)
 - [DatabaseAdminInstancesInner](docs/Model/DatabaseAdminInstancesInner.md)
 - [DatabaseCluster](docs/Model/DatabaseCluster.md)
@@ -1075,6 +1077,10 @@ Class | Method | HTTP request | Description
 - [DedicatedServerPresetCpu](docs/Model/DedicatedServerPresetCpu.md)
 - [DedicatedServerPresetDisk](docs/Model/DedicatedServerPresetDisk.md)
 - [DedicatedServerPresetMemory](docs/Model/DedicatedServerPresetMemory.md)
+- [DeductionService](docs/Model/DeductionService.md)
+- [DeductionServiceParentResource](docs/Model/DeductionServiceParentResource.md)
+- [DeductionServiceProject](docs/Model/DeductionServiceProject.md)
+- [DeductionTopUp](docs/Model/DeductionTopUp.md)
 - [DeleteAgent](docs/Model/DeleteAgent.md)
 - [DeleteBalancer200Response](docs/Model/DeleteBalancer200Response.md)
 - [DeleteCluster200Response](docs/Model/DeleteCluster200Response.md)
@@ -1142,8 +1148,10 @@ Class | Method | HTTP request | Description
 - [Free](docs/Model/Free.md)
 - [GcScanOut](docs/Model/GcScanOut.md)
 - [GcScansListResponse](docs/Model/GcScansListResponse.md)
+- [GetAccountDeductions200Response](docs/Model/GetAccountDeductions200Response.md)
+- [GetAccountDeductions200ResponseMeta](docs/Model/GetAccountDeductions200ResponseMeta.md)
+- [GetAccountDeductions403Response](docs/Model/GetAccountDeductions403Response.md)
 - [GetAccountStatus200Response](docs/Model/GetAccountStatus200Response.md)
-- [GetAccountStatus403Response](docs/Model/GetAccountStatus403Response.md)
 - [GetAgentBotMaxBots200Response](docs/Model/GetAgentBotMaxBots200Response.md)
 - [GetAgentBotMaxBots200ResponseMeta](docs/Model/GetAgentBotMaxBots200ResponseMeta.md)
 - [GetAgentBotMaxBotsByAgent200Response](docs/Model/GetAgentBotMaxBotsByAgent200Response.md)

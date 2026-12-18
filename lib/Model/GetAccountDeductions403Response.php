@@ -1,6 +1,6 @@
 <?php
 /**
- * GetAccountStatus403Response
+ * GetAccountDeductions403Response
  *
  * PHP version 7.4
  *
@@ -33,7 +33,7 @@ use \ArrayAccess;
 use \OpenAPI\Client\ObjectSerializer;
 
 /**
- * GetAccountStatus403Response Class Doc Comment
+ * GetAccountDeductions403Response Class Doc Comment
  *
  * @category Class
  * @package  OpenAPI\Client
@@ -41,7 +41,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class GetAccountStatus403Response implements ModelInterface, ArrayAccess, \JsonSerializable
+class GetAccountDeductions403Response implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class GetAccountStatus403Response implements ModelInterface, ArrayAccess, \JsonS
       *
       * @var string
       */
-    protected static $openAPIModelName = 'getAccountStatus_403_response';
+    protected static $openAPIModelName = 'getAccountDeductions_403_response';
 
     /**
       * Array of property to type mappings. Used for (de)serialization

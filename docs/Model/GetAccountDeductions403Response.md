@@ -1,4 +1,4 @@
-# # GetAccountStatus403Response
+# # GetAccountDeductions403Response
 
 ## Properties
 

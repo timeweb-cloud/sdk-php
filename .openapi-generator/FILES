@@ -331,6 +331,7 @@ docs/Model/CreateTool.md
 docs/Model/CreateVPC201Response.md
 docs/Model/CreateVpc.md
 docs/Model/CrispIntegration.md
+docs/Model/DailyDeduction.md
 docs/Model/DatabaseAdmin.md
 docs/Model/DatabaseAdminInstancesInner.md
 docs/Model/DatabaseCluster.md
@@ -366,6 +367,10 @@ docs/Model/DedicatedServerPreset.md
 docs/Model/DedicatedServerPresetCpu.md
 docs/Model/DedicatedServerPresetDisk.md
 docs/Model/DedicatedServerPresetMemory.md
+docs/Model/DeductionService.md
+docs/Model/DeductionServiceParentResource.md
+docs/Model/DeductionServiceProject.md
+docs/Model/DeductionTopUp.md
 docs/Model/DeleteAgent.md
 docs/Model/DeleteBalancer200Response.md
 docs/Model/DeleteCluster200Response.md
@@ -433,8 +438,10 @@ docs/Model/Frameworks.md
 docs/Model/Free.md
 docs/Model/GcScanOut.md
 docs/Model/GcScansListResponse.md
+docs/Model/GetAccountDeductions200Response.md
+docs/Model/GetAccountDeductions200ResponseMeta.md
+docs/Model/GetAccountDeductions403Response.md
 docs/Model/GetAccountStatus200Response.md
-docs/Model/GetAccountStatus403Response.md
 docs/Model/GetAgentBotMaxBots200Response.md
 docs/Model/GetAgentBotMaxBots200ResponseMeta.md
 docs/Model/GetAgentBotMaxBotsByAgent200Response.md
@@ -1285,6 +1292,7 @@ lib/Model/CreateTool.php
 lib/Model/CreateVPC201Response.php
 lib/Model/CreateVpc.php
 lib/Model/CrispIntegration.php
+lib/Model/DailyDeduction.php
 lib/Model/DatabaseAdmin.php
 lib/Model/DatabaseAdminInstancesInner.php
 lib/Model/DatabaseCluster.php
@@ -1320,6 +1328,10 @@ lib/Model/DedicatedServerPreset.php
 lib/Model/DedicatedServerPresetCpu.php
 lib/Model/DedicatedServerPresetDisk.php
 lib/Model/DedicatedServerPresetMemory.php
+lib/Model/DeductionService.php
+lib/Model/DeductionServiceParentResource.php
+lib/Model/DeductionServiceProject.php
+lib/Model/DeductionTopUp.php
 lib/Model/DeleteAgent.php
 lib/Model/DeleteBalancer200Response.php
 lib/Model/DeleteCluster200Response.php
@@ -1387,8 +1399,10 @@ lib/Model/Frameworks.php
 lib/Model/Free.php
 lib/Model/GcScanOut.php
 lib/Model/GcScansListResponse.php
+lib/Model/GetAccountDeductions200Response.php
+lib/Model/GetAccountDeductions200ResponseMeta.php
+lib/Model/GetAccountDeductions403Response.php
 lib/Model/GetAccountStatus200Response.php
-lib/Model/GetAccountStatus403Response.php
 lib/Model/GetAgentBotMaxBots200Response.php
 lib/Model/GetAgentBotMaxBots200ResponseMeta.php
 lib/Model/GetAgentBotMaxBotsByAgent200Response.php
@@ -2238,6 +2252,7 @@ test/Model/CreateToolTest.php
 test/Model/CreateVPC201ResponseTest.php
 test/Model/CreateVpcTest.php
 test/Model/CrispIntegrationTest.php
+test/Model/DailyDeductionTest.php
 test/Model/DatabaseAdminInstancesInnerTest.php
 test/Model/DatabaseAdminTest.php
 test/Model/DatabaseClusterChildServicesInnerTest.php
@@ -2273,6 +2288,10 @@ test/Model/DedicatedServerPresetDiskTest.php
 test/Model/DedicatedServerPresetMemoryTest.php
 test/Model/DedicatedServerPresetTest.php
 test/Model/DedicatedServerTest.php
+test/Model/DeductionServiceParentResourceTest.php
+test/Model/DeductionServiceProjectTest.php
+test/Model/DeductionServiceTest.php
+test/Model/DeductionTopUpTest.php
 test/Model/DeleteAgentTest.php
 test/Model/DeleteBalancer200ResponseTest.php
 test/Model/DeleteCluster200ResponseTest.php
@@ -2340,8 +2359,10 @@ test/Model/FrameworksTest.php
 test/Model/FreeTest.php
 test/Model/GcScanOutTest.php
 test/Model/GcScansListResponseTest.php
+test/Model/GetAccountDeductions200ResponseMetaTest.php
+test/Model/GetAccountDeductions200ResponseTest.php
+test/Model/GetAccountDeductions403ResponseTest.php
 test/Model/GetAccountStatus200ResponseTest.php
-test/Model/GetAccountStatus403ResponseTest.php
 test/Model/GetAgentBotMaxBots200ResponseMetaTest.php
 test/Model/GetAgentBotMaxBots200ResponseTest.php
 test/Model/GetAgentBotMaxBotsByAgent200ResponseMetaTest.php
