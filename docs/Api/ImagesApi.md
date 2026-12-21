@@ -11,6 +11,7 @@ All URIs are relative to https://api.timeweb.cloud, except if the operation defi
 | [**getImage()**](ImagesApi.md#getImage) | **GET** /api/v1/images/{image_id} | Получение информации о образе |
 | [**getImageDownloadURL()**](ImagesApi.md#getImageDownloadURL) | **GET** /api/v1/images/{image_id}/download-url/{image_url_id} | Получение информации о ссылке на скачивание образа |
 | [**getImageDownloadURLs()**](ImagesApi.md#getImageDownloadURLs) | **GET** /api/v1/images/{image_id}/download-url | Получение информации о ссылках на скачивание образов |
+| [**getImageUploadUrl()**](ImagesApi.md#getImageUploadUrl) | **GET** /api/v1/images/{image_id}/upload-url | Получение ссылки на загрузку образа |
 | [**getImages()**](ImagesApi.md#getImages) | **GET** /api/v1/images | Получение списка образов |
 | [**updateImage()**](ImagesApi.md#updateImage) | **PATCH** /api/v1/images/{image_id} | Обновление информации о образе |
 | [**uploadImage()**](ImagesApi.md#uploadImage) | **POST** /api/v1/images/{image_id} | Загрузка образа |
@@ -24,7 +25,7 @@ createImage($image_in_api): \OpenAPI\Client\Model\ImageOutResponse
 
 Создание образа
 
-Чтобы создать образ, отправьте POST запрос в `/api/v1/images`, задав необходимые атрибуты.   Для загрузки собственного образа вам нужно отправить параметры `location`, `os` и не указывать `disk_id`. Поддерживается два способа загрузки:  1. По ссылке. Для этого укажите `upload_url` с ссылкой на загрузку образа 2. Из файла. Для этого воспользуйтесь методом POST `/api/v1/images/{image_id}` Образ будет создан с использованием предоставленной информации.    Тело ответа будет содержать объект JSON с информацией о созданном образе.
+Чтобы создать образ, отправьте запрос POST в `/api/v1/images`. В ответе вы получите объект `image` с информацией об образе.  Для загрузки собственного образа укажите `location` и `os`. Не передавайте `disk_id`.  1. Для загрузки по ссылке укажите адрес файла в `upload_url`. 2. Для загрузки с компьютера не передавайте `upload_url`. API создаст запись об образе со статусом `new`. Используйте `image.id` из ответа, чтобы получить ссылку для загрузки файла через `GET /api/v1/images/{image_id}/upload-url`.
 
 ### Example
 
@@ -430,6 +431,66 @@ try {
 ### Return type
 
 [**\OpenAPI\Client\Model\ImageDownloadsResponse**](../Model/ImageDownloadsResponse.md)
+
+### Authorization
+
+[Bearer](../../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getImageUploadUrl()`
+
+```php
+getImageUploadUrl($image_id): \OpenAPI\Client\Model\ImageUploadResponse
+```
+
+Получение ссылки на загрузку образа
+
+Чтобы получить ссылку на загрузку образа, отправьте запрос GET в `/api/v1/images/{image_id}/upload-url`.  В ответе вы получите объект `upload`. Для загрузки образа отправьте POST-запрос по адресу из поля `upload.url`, передав файл в поле `file` в формате `multipart/form-data`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: Bearer
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new OpenAPI\Client\Api\ImagesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$image_id = 'image_id_example'; // string | ID образа.
+
+try {
+    $result = $apiInstance->getImageUploadUrl($image_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ImagesApi->getImageUploadUrl: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **image_id** | **string**| ID образа. | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\ImageUploadResponse**](../Model/ImageUploadResponse.md)
 
 ### Authorization
 

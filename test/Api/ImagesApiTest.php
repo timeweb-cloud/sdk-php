@@ -157,6 +157,18 @@ class ImagesApiTest extends TestCase
     }
 
     /**
+     * Test case for getImageUploadUrl
+     *
+     * Получение ссылки на загрузку образа.
+     *
+     */
+    public function testGetImageUploadUrl()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for getImages
      *
      * Получение списка образов.

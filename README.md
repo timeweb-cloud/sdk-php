@@ -527,6 +527,7 @@ Class | Method | HTTP request | Description
 *ImagesApi* | [**getImage**](docs/Api/ImagesApi.md#getimage) | **GET** /api/v1/images/{image_id} | Получение информации о образе
 *ImagesApi* | [**getImageDownloadURL**](docs/Api/ImagesApi.md#getimagedownloadurl) | **GET** /api/v1/images/{image_id}/download-url/{image_url_id} | Получение информации о ссылке на скачивание образа
 *ImagesApi* | [**getImageDownloadURLs**](docs/Api/ImagesApi.md#getimagedownloadurls) | **GET** /api/v1/images/{image_id}/download-url | Получение информации о ссылках на скачивание образов
+*ImagesApi* | [**getImageUploadUrl**](docs/Api/ImagesApi.md#getimageuploadurl) | **GET** /api/v1/images/{image_id}/upload-url | Получение ссылки на загрузку образа
 *ImagesApi* | [**getImages**](docs/Api/ImagesApi.md#getimages) | **GET** /api/v1/images | Получение списка образов
 *ImagesApi* | [**updateImage**](docs/Api/ImagesApi.md#updateimage) | **PATCH** /api/v1/images/{image_id} | Обновление информации о образе
 *ImagesApi* | [**uploadImage**](docs/Api/ImagesApi.md#uploadimage) | **POST** /api/v1/images/{image_id} | Загрузка образа
@@ -1336,6 +1337,8 @@ Class | Method | HTTP request | Description
 - [ImageOutResponse](docs/Model/ImageOutResponse.md)
 - [ImageStatus](docs/Model/ImageStatus.md)
 - [ImageUpdateAPI](docs/Model/ImageUpdateAPI.md)
+- [ImageUploadResponse](docs/Model/ImageUploadResponse.md)
+- [ImageUploadUrlOut](docs/Model/ImageUploadUrlOut.md)
 - [ImageUrlAuth](docs/Model/ImageUrlAuth.md)
 - [ImageUrlIn](docs/Model/ImageUrlIn.md)
 - [ImagesOutResponse](docs/Model/ImagesOutResponse.md)

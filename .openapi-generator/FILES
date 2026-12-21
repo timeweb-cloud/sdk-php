@@ -626,6 +626,8 @@ docs/Model/ImageInAPI.md
 docs/Model/ImageOutResponse.md
 docs/Model/ImageStatus.md
 docs/Model/ImageUpdateAPI.md
+docs/Model/ImageUploadResponse.md
+docs/Model/ImageUploadUrlOut.md
 docs/Model/ImageUrlAuth.md
 docs/Model/ImageUrlIn.md
 docs/Model/ImagesOutResponse.md
@@ -1587,6 +1589,8 @@ lib/Model/ImageInAPI.php
 lib/Model/ImageOutResponse.php
 lib/Model/ImageStatus.php
 lib/Model/ImageUpdateAPI.php
+lib/Model/ImageUploadResponse.php
+lib/Model/ImageUploadUrlOut.php
 lib/Model/ImageUrlAuth.php
 lib/Model/ImageUrlIn.php
 lib/Model/ImagesOutResponse.php
@@ -2547,6 +2551,8 @@ test/Model/ImageOutResponseTest.php
 test/Model/ImageStatusTest.php
 test/Model/ImageTest.php
 test/Model/ImageUpdateAPITest.php
+test/Model/ImageUploadResponseTest.php
+test/Model/ImageUploadUrlOutTest.php
 test/Model/ImageUrlAuthTest.php
 test/Model/ImageUrlInTest.php
 test/Model/ImagesOutResponseTest.php
